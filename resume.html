@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bavani Muthu — Resume</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F3EE;
+      --paper: #FFFFFF;
+      --ink: #14161B;
+      --muted: #4B5160;
+      --subtle: #6A707C;
+      --border: rgba(20, 22, 27, 0.14);
+      --accent: #254EDB;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      padding: 28px 16px 48px;
+    }
+
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .toolbar button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 44px 48px;
+      box-shadow: 0 12px 32px rgba(20, 22, 27, 0.06);
+    }
+
+    header {
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .headline {
+      margin: 4px 0 12px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-row a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .contact-row a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    section {
+      margin-top: 22px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+
+    p { margin: 0; color: var(--muted); }
+
+    .entry {
+      margin-bottom: 14px;
+    }
+
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .entry-head strong {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .entry-head span {
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    .entry-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      display: grid;
+      gap: 3px;
+    }
+
+    .skills-grid {
+      display: grid;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .skills-grid strong {
+      color: var(--ink);
+      display: inline-block;
+      min-width: 112px;
+    }
+
+    @media (max-width: 640px) {
+      .sheet { padding: 26px 22px; }
+      h1 { font-size: 24px; }
+    }
+
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none; }
+      .sheet {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 16px 20px;
+        max-width: none;
+      }
+      @page { size: A4; margin: 14mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html">← Back to Portfolio</a>
+    <button type="button" class="primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <h1>Bavani Muthu</h1>
+      <p class="headline">BCA Graduate (2026) · Aspiring Software &amp; Web Application Developer</p>
+      <div class="contact-row">
+        <span>Tamil Nadu, India</span>
+        <a href="mailto:bavanim0905@gmail.com">bavanim0905@gmail.com</a>
+        <a href="https://github.com/bavani-dev" target="_blank" rel="noopener noreferrer">github.com/bavani-dev</a>
+        <a href="https://www.linkedin.com/in/bavani-muthu-27685040a/" target="_blank" rel="noopener noreferrer">linkedin.com/in/bavani-muthu-27685040a</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p>
+        BCA graduate with a strong interest in software and web application development. During my internship at Dynamic Liquids, I gained practical exposure to building application interfaces and working with Firebase. Focused on learning new technologies, shipping practical projects, and contributing to entry-level engineering teams.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <strong>Dynamic Liquids — Flutter Development Intern</strong>
+          <span>August 2026 – November 2026</span>
+        </div>
+        <ul>
+          <li>Worked on application development features and screen flows using Flutter and Dart.</li>
+          <li>Implemented Firebase Authentication and Cloud Firestore database integration.</li>
+          <li>Contributed to UI development, core functionality, bug fixing, and usability improvements.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <strong>AquaCare — Water Purification &amp; Service Management Platform</strong>
+          <span>github.com/bavani-dev/aquacare</span>
+        </div>
+        <div class="entry-sub">Flutter · Dart · React.js · Vite · Firebase Auth · Cloud Firestore</div>
+        <ul>
+          <li>Customer &amp; B2B dealer mobile app with product catalog (52+ items), cart/checkout, order history, OpenStreetMap picker, Razorpay Test Mode checkout, and service booking.</li>
+          <li>React admin dashboard for product CRUD, 1-click catalog seeding, order tracking, dealer approvals, and service desk technician assignment.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <strong>Smart Spam Detection System (BCA Capstone)</strong>
+          <span>github.com/bavani-dev/Smart-Spam-Detection-System</span>
+        </div>
+        <div class="entry-sub">Python / ML · TensorFlow Lite · Kotlin · Jetpack Compose · Room DB</div>
+        <ul>
+          <li>Mobile-based message classification system predicting <code>HAM</code>, <code>SPAM</code>, and <code>SMISHING</code> categories using on-device TensorFlow Lite inference and local Room storage.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <strong>Expense Tracker</strong>
+          <span>github.com/bavani-dev/expensetrackerapp</span>
+        </div>
+        <div class="entry-sub">Flutter · Dart · Provider · FL Chart · SharedPreferences · Local Notifications</div>
+        <ul>
+          <li>Personal finance app with Home, Expenses, Income, Budget, and Profile modules, INR (₹) support, receipt image attachment, and reminder notifications.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <strong>FitPulse</strong>
+          <span>github.com/bavani-dev/fitpulse</span>
+        </div>
+        <div class="entry-sub">Flutter · Dart · Material 3 · Provider · FL Chart · SharedPreferences · Lottie</div>
+        <ul>
+          <li>Dark-themed fitness tracker featuring Workout sessions &amp; history, Fitness Goals (steps, calories, water, weekly workouts), Progress charts, Profile settings, and BMI screen.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div><strong>Frontend:</strong> HTML, CSS, JavaScript, React.js, Next.js</div>
+        <div><strong>Programming:</strong> Python, Dart, Flutter</div>
+        <div><strong>Backend:</strong> Node.js, Express.js, REST APIs</div>
+        <div><strong>Database:</strong> Firebase, Cloud Firestore, MongoDB, SQL</div>
+        <div><strong>Tools:</strong> Git, GitHub, VS Code</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <strong>Bachelor of Computer Applications (BCA)</strong>
+          <span>2023 – 2026</span>
+        </div>
+        <div class="entry-sub">Sri Bharathi Arts and Science College for Women · Bharathidasan University</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
