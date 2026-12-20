@@ -2,6 +2,47 @@
   "use strict";
 
   // -------------------------------------------------------------------
+  // Day & Night Mode (persisted in localStorage)
+  // -------------------------------------------------------------------
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeColorMeta = document.getElementById("theme-color-meta");
+  const themeLabel = themeToggle?.querySelector(".theme-toggle-label");
+
+  const applyTheme = (theme) => {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to day mode" : "Switch to night mode"
+      );
+      themeToggle.setAttribute(
+        "title",
+        isDark ? "Switch to day mode" : "Switch to night mode"
+      );
+    }
+    if (themeLabel) {
+      themeLabel.textContent = isDark ? "Day" : "Night";
+    }
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", isDark ? "#0D0F14" : "#F7F6F2");
+    }
+  };
+
+  applyTheme(document.documentElement.dataset.theme || "light");
+
+  themeToggle?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try {
+      localStorage.setItem("bm-theme", next);
+    } catch {
+      // Ignore storage restrictions
+    }
+  });
+
+  // -------------------------------------------------------------------
   // Sticky header shadow on scroll
   // -------------------------------------------------------------------
   const header = document.getElementById("site-header");

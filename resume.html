@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bavani Muthu — Resume</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("bm-theme");
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -17,6 +30,18 @@
       --subtle: #6A707C;
       --border: rgba(20, 22, 27, 0.14);
       --accent: #254EDB;
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0D0F14;
+      --paper: #161A23;
+      --ink: #F2F1EC;
+      --muted: #B6BCC8;
+      --subtle: #8F97A8;
+      --border: rgba(255, 255, 255, 0.14);
+      --accent: #6E92FF;
+      color-scheme: dark;
     }
 
     * { box-sizing: border-box; }
@@ -185,6 +210,16 @@
     }
 
     @media print {
+      :root, [data-theme="dark"] {
+        --bg: #FFFFFF;
+        --paper: #FFFFFF;
+        --ink: #14161B;
+        --muted: #4B5160;
+        --subtle: #6A707C;
+        --border: rgba(20, 22, 27, 0.14);
+        --accent: #254EDB;
+        color-scheme: light;
+      }
       body { background: #FFFFFF; padding: 0; }
       .toolbar { display: none; }
       .sheet {
@@ -201,7 +236,10 @@
 <body>
   <div class="toolbar">
     <a href="index.html">← Back to Portfolio</a>
-    <button type="button" class="primary" onclick="window.print()">Print / Save as PDF</button>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button type="button" id="resume-theme-toggle" aria-label="Toggle day or night mode">Night Mode</button>
+      <button type="button" class="primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
   </div>
 
   <main class="sheet">
@@ -309,5 +347,22 @@
       </div>
     </section>
   </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("resume-theme-toggle");
+      function sync() {
+        var dark = document.documentElement.dataset.theme === "dark";
+        if (btn) btn.textContent = dark ? "Day Mode" : "Night Mode";
+      }
+      sync();
+      btn && btn.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem("bm-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
 </body>
 </html>
